@@ -1,0 +1,518 @@
+<section id="bundles" class="purelane-bundles-section">
+
+  <div class="purelane-bundles-container">
+
+    <div class="purelane-bundles-header">
+      <h2>{{ section.settings.heading }}</h2>
+
+      {% if section.settings.subheading != blank %}
+        <p>{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+
+    <div class="purelane-bundles-grid">
+
+      {% for block in section.blocks %}
+
+        {% assign product_1 = block.settings.product_1 %}
+        {% assign product_2 = block.settings.product_2 %}
+        {% assign product_3 = block.settings.product_3 %}
+
+        {% assign bundle_total = product_1.price
+          | plus: product_2.price
+          | plus: product_3.price
+        %}
+
+        {% assign discount_amount = bundle_total
+          | times: block.settings.discount
+          | divided_by: 100
+        %}
+
+        {% assign bundle_price = bundle_total
+          | minus: discount_amount
+        %}
+
+
+        <article class="purelane-bundle-card" {{ block.shopify_attributes }}>
+
+          <!-- BUNDLE IMAGE -->
+
+          <div class="purelane-bundle-image">
+
+            {% if block.settings.image != blank %}
+
+              <img
+                src="{{ block.settings.image | image_url: width: 900 }}"
+                alt="{{ block.settings.title | escape }}"
+                width="900"
+                height="600"
+                loading="lazy"
+              >
+
+            {% elsif product_1.featured_image %}
+
+              <img
+                src="{{ product_1.featured_image | image_url: width: 900 }}"
+                alt="{{ block.settings.title | escape }}"
+                width="900"
+                height="600"
+                loading="lazy"
+              >
+
+            {% endif %}
+
+          </div>
+
+
+          <!-- BUNDLE CONTENT -->
+
+          <div class="purelane-bundle-content">
+
+            <h3>
+              {{ block.settings.title }}
+            </h3>
+
+
+            {% if block.settings.description != blank %}
+
+              <p class="purelane-bundle-description">
+                {{ block.settings.description }}
+              </p>
+
+            {% endif %}
+
+
+            <!-- PRODUCTS -->
+
+            <div class="purelane-bundle-products">
+
+              {% if product_1 != blank %}
+
+                <div class="purelane-bundle-product">
+
+                  {% if product_1.featured_image %}
+
+                    <img
+                      src="{{ product_1.featured_image | image_url: width: 120 }}"
+                      alt="{{ product_1.title | escape }}"
+                      width="60"
+                      height="60"
+                      loading="lazy"
+                    >
+
+                  {% endif %}
+
+                  <span>
+                    {{ product_1.title }}
+                  </span>
+
+                </div>
+
+              {% endif %}
+
+
+              {% if product_2 != blank %}
+
+                <div class="purelane-bundle-product">
+
+                  {% if product_2.featured_image %}
+
+                    <img
+                      src="{{ product_2.featured_image | image_url: width: 120 }}"
+                      alt="{{ product_2.title | escape }}"
+                      width="60"
+                      height="60"
+                      loading="lazy"
+                    >
+
+                  {% endif %}
+
+                  <span>
+                    {{ product_2.title }}
+                  </span>
+
+                </div>
+
+              {% endif %}
+
+
+              {% if product_3 != blank %}
+
+                <div class="purelane-bundle-product">
+
+                  {% if product_3.featured_image %}
+
+                    <img
+                      src="{{ product_3.featured_image | image_url: width: 120 }}"
+                      alt="{{ product_3.title | escape }}"
+                      width="60"
+                      height="60"
+                      loading="lazy"
+                    >
+
+                  {% endif %}
+
+                  <span>
+                    {{ product_3.title }}
+                  </span>
+
+                </div>
+
+              {% endif %}
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="purelane-bundle-price">
+
+              <span class="purelane-original-price">
+                {{ bundle_total | money }}
+              </span>
+
+              <strong>
+                {{ bundle_price | money }}
+              </strong>
+
+              <span class="purelane-savings">
+                Save {{ discount_amount | money }}
+              </span>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            {% if block.settings.button_link != blank %}
+
+              <a
+                href="{{ block.settings.button_link }}"
+                class="purelane-bundle-button"
+              >
+                {{ block.settings.button_text }}
+              </a>
+
+            {% endif %}
+
+          </div>
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+.purelane-bundles-section {
+  padding: 70px 20px;
+  background: #f7f8fa;
+}
+
+
+.purelane-bundles-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.purelane-bundles-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+
+.purelane-bundles-header h2 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+
+.purelane-bundles-header p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #666;
+  line-height: 1.7;
+}
+
+
+.purelane-bundles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+
+.purelane-bundle-card {
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+
+.purelane-bundle-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+
+.purelane-bundle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.purelane-bundle-content {
+  padding: 24px;
+}
+
+
+.purelane-bundle-content h3 {
+  margin: 0 0 12px;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+
+.purelane-bundle-description {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+
+.purelane-bundle-products {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+
+.purelane-bundle-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.purelane-bundle-product img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 7px;
+  background: #f5f5f5;
+}
+
+
+.purelane-bundle-product span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #444;
+}
+
+
+.purelane-bundle-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+
+.purelane-original-price {
+  color: #888;
+  text-decoration: line-through;
+}
+
+
+.purelane-bundle-price strong {
+  font-size: 24px;
+  color: #333;
+}
+
+
+.purelane-savings {
+  color: #32965b;
+  font-size: 14px;
+}
+
+
+.purelane-bundle-button {
+  display: block;
+  width: 100%;
+  padding: 15px 20px;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+
+.purelane-bundle-button:hover {
+  opacity: 0.85;
+}
+
+
+@media screen and (max-width: 990px) {
+
+  .purelane-bundles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media screen and (max-width: 600px) {
+
+  .purelane-bundles-section {
+    padding: 50px 15px;
+  }
+
+  .purelane-bundles-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+
+
+{% schema %}
+
+{
+  "name": "Purelane Bundles",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bundles"
+    },
+
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Save more with carefully selected Purelane bundles."
+    }
+
+  ],
+
+  "blocks": [
+
+    {
+      "type": "bundle",
+
+      "name": "Bundle",
+
+      "settings": [
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Bundle title",
+          "default": "Complete Skin Care Bundle"
+        },
+
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Everything you need for a complete skincare routine."
+        },
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bundle image"
+        },
+
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+
+        {
+          "type": "range",
+          "id": "discount",
+          "label": "Discount",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "%",
+          "default": 10
+        },
+
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "Shop Bundle"
+        },
+
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+
+      ]
+
+    }
+
+  ],
+
+  "presets": [
+
+    {
+      "name": "Purelane Bundles",
+
+      "blocks": [
+        {
+          "type": "bundle"
+        },
+        {
+          "type": "bundle"
+        },
+        {
+          "type": "bundle"
+        }
+      ]
+    }
+
+  ]
+
+}
+
+{% endschema %}

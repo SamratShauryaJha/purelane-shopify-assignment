@@ -1,0 +1,678 @@
+<section class="purelane-combos-section" id="combos">
+
+  <div class="purelane-combos-container">
+
+    <div class="purelane-combos-header">
+      <p class="purelane-combos-eyebrow">
+        PURELANE COLLECTIONS
+      </p>
+
+      <h2>
+        {{ section.settings.heading }}
+      </h2>
+
+      <p class="purelane-combos-subheading">
+        {{ section.settings.subheading }}
+      </p>
+    </div>
+
+
+    <div class="purelane-combos-grid">
+
+      {% for block in section.blocks %}
+
+        {% assign product_1 = block.settings.product_1 %}
+        {% assign product_2 = block.settings.product_2 %}
+        {% assign product_3 = block.settings.product_3 %}
+
+        {% assign original_total = 0 %}
+
+        {% if product_1 != blank %}
+          {% assign original_total = original_total | plus: product_1.price %}
+        {% endif %}
+
+        {% if product_2 != blank %}
+          {% assign original_total = original_total | plus: product_2.price %}
+        {% endif %}
+
+        {% if product_3 != blank %}
+          {% assign original_total = original_total | plus: product_3.price %}
+        {% endif %}
+
+
+        {% assign discount_amount = original_total | times: block.settings.discount | divided_by: 100 %}
+        {% assign combo_price = original_total | minus: discount_amount %}
+
+
+        <article
+          class="purelane-combo-card"
+          {{ block.shopify_attributes }}
+        >
+
+          <!-- IMAGE AREA -->
+
+          <div class="purelane-combo-images">
+
+            {% if product_1 != blank and product_1.featured_image != blank %}
+
+              <div class="purelane-combo-image">
+                <a href="{{ product_1.url }}">
+
+                  {{
+                    product_1.featured_image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '300, 400, 500, 600',
+                      sizes: '(max-width: 750px) 100vw, 33vw',
+                      alt: product_1.title
+                  }}
+
+                </a>
+              </div>
+
+            {% endif %}
+
+
+            {% if product_2 != blank and product_2.featured_image != blank %}
+
+              <div class="purelane-combo-image">
+                <a href="{{ product_2.url }}">
+
+                  {{
+                    product_2.featured_image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '300, 400, 500, 600',
+                      sizes: '(max-width: 750px) 100vw, 33vw',
+                      alt: product_2.title
+                  }}
+
+                </a>
+              </div>
+
+            {% endif %}
+
+
+            {% if product_3 != blank and product_3.featured_image != blank %}
+
+              <div class="purelane-combo-image">
+                <a href="{{ product_3.url }}">
+
+                  {{
+                    product_3.featured_image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '300, 400, 500, 600',
+                      sizes: '(max-width: 750px) 100vw, 33vw',
+                      alt: product_3.title
+                  }}
+
+                </a>
+              </div>
+
+            {% endif %}
+
+          </div>
+
+
+          <!-- COMBO CONTENT -->
+
+          <div class="purelane-combo-content">
+
+            <h3>
+              {{ block.settings.title }}
+            </h3>
+
+
+            {% if block.settings.description != blank %}
+
+              <p class="purelane-combo-description">
+                {{ block.settings.description }}
+              </p>
+
+            {% endif %}
+
+
+            <!-- PRODUCTS INCLUDED -->
+
+            <div class="purelane-combo-products">
+
+              {% if product_1 != blank %}
+
+                <a
+                  href="{{ product_1.url }}"
+                  class="purelane-mini-product"
+                >
+
+                  {% if product_1.featured_image != blank %}
+
+                    {{
+                      product_1.featured_image
+                      | image_url: width: 120
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: product_1.title
+                    }}
+
+                  {% endif %}
+
+                  <span>
+                    {{ product_1.title }}
+                  </span>
+
+                </a>
+
+              {% endif %}
+
+
+              {% if product_2 != blank %}
+
+                <a
+                  href="{{ product_2.url }}"
+                  class="purelane-mini-product"
+                >
+
+                  {% if product_2.featured_image != blank %}
+
+                    {{
+                      product_2.featured_image
+                      | image_url: width: 120
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: product_2.title
+                    }}
+
+                  {% endif %}
+
+                  <span>
+                    {{ product_2.title }}
+                  </span>
+
+                </a>
+
+              {% endif %}
+
+
+              {% if product_3 != blank %}
+
+                <a
+                  href="{{ product_3.url }}"
+                  class="purelane-mini-product"
+                >
+
+                  {% if product_3.featured_image != blank %}
+
+                    {{
+                      product_3.featured_image
+                      | image_url: width: 120
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: product_3.title
+                    }}
+
+                  {% endif %}
+
+                  <span>
+                    {{ product_3.title }}
+                  </span>
+
+                </a>
+
+              {% endif %}
+
+            </div>
+
+
+            <!-- PRICES -->
+
+            <div class="purelane-combo-pricing">
+
+              <span class="purelane-original-price">
+                {{ original_total | money }}
+              </span>
+
+
+              <span class="purelane-combo-price">
+                {{ combo_price | money }}
+              </span>
+
+
+              <span class="purelane-save">
+                Save {{ discount_amount | money }}
+              </span>
+
+            </div>
+
+
+            
+                 <!-- BUTTON -->
+      {% if product_1 != blank and product_2 != blank and product_3 != blank %}
+
+        <form
+          method="post"
+          action="/cart/add"
+          class="purelane-combo-form"
+        >
+
+          <!-- PRODUCT 1 -->
+          <input
+            type="hidden"
+            name="items[0][id]"
+            value="{{ product_1.selected_or_first_available_variant.id }}"
+          >
+
+          <input
+            type="hidden"
+            name="items[0][quantity]"
+            value="1"
+          >
+
+          <!-- PRODUCT 2 -->
+          <input
+            type="hidden"
+            name="items[1][id]"
+            value="{{ product_2.selected_or_first_available_variant.id }}"
+          >
+
+          <input
+            type="hidden"
+            name="items[1][quantity]"
+            value="1"
+          >
+
+          <!-- PRODUCT 3 -->
+          <input
+            type="hidden"
+            name="items[2][id]"
+            value="{{ product_3.selected_or_first_available_variant.id }}"
+          >
+
+          <input
+            type="hidden"
+            name="items[2][quantity]"
+            value="1"
+          >
+
+          <!-- GO TO CART -->
+          <input
+            type="hidden"
+            name="return_to"
+            value="/cart"
+          >
+
+          <button
+            type="submit"
+            class="purelane-combo-button"
+          >
+            Shop Combo
+          </button>
+
+        </form>
+
+     {% endif %}
+
+</div>
+</article>
+
+{% endfor %}
+
+</div>
+</div>
+</section>
+
+     
+
+
+<style>
+
+.purelane-combos-section {
+  width: 100%;
+  background: #f7f7f4;
+  padding: 70px 20px;
+}
+
+
+.purelane-combos-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.purelane-combos-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+
+.purelane-combos-eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+
+.purelane-combos-header h2 {
+  font-size: 42px;
+  line-height: 1.15;
+  margin: 0 0 15px;
+}
+
+
+.purelane-combos-subheading {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0;
+}
+
+
+/* GRID */
+
+.purelane-combos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+
+/* CARD */
+
+.purelane-combo-card {
+  background: #ffffff;
+  border: 1px solid #deded8;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+
+/* IMAGES */
+
+.purelane-combo-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: #eeeeea;
+}
+
+
+.purelane-combo-image {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+
+.purelane-combo-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+
+.purelane-combo-image:hover img {
+  transform: scale(1.04);
+}
+
+
+/* CONTENT */
+
+.purelane-combo-content {
+  padding: 25px;
+}
+
+
+.purelane-combo-content h3 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+
+.purelane-combo-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0 0 20px;
+}
+
+
+/* PRODUCTS */
+
+.purelane-combo-products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+
+.purelane-mini-product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #222;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+
+.purelane-mini-product img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+
+.purelane-mini-product:hover {
+  text-decoration: underline;
+}
+
+
+/* PRICE */
+
+.purelane-combo-pricing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+
+.purelane-original-price {
+  color: #888;
+  text-decoration: line-through;
+  font-size: 14px;
+}
+
+
+.purelane-combo-price {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+
+.purelane-save {
+  color: #248a45;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+/* BUTTON */
+
+.purelane-combo-button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #111111;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  padding: 14px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+
+.purelane-combo-button:hover {
+  background: #333333;
+}
+
+
+/* TABLET */
+
+@media screen and (max-width: 990px) {
+
+  .purelane-combos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* MOBILE */
+
+@media screen and (max-width: 650px) {
+
+  .purelane-combos-section {
+    padding: 50px 15px;
+  }
+
+
+  .purelane-combos-header h2 {
+    font-size: 32px;
+  }
+
+
+  .purelane-combos-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .purelane-combo-content {
+    padding: 20px;
+  }
+
+}
+
+</style>
+
+
+{% schema %}
+
+{
+  "name": "Purelane Combos",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best-selling combos"
+    },
+
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Curated skincare combinations for your daily routine."
+    }
+
+  ],
+
+  "blocks": [
+
+    {
+      "type": "combo",
+      "name": "Combo",
+
+      "settings": [
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Combo title",
+          "default": "Daily Hydration Combo"
+        },
+
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Everything you need for a simple and effective skincare routine."
+        },
+
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+
+        {
+          "type": "range",
+          "id": "discount",
+          "label": "Discount",
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "unit": "%",
+          "default": 10
+        }
+
+      ]
+
+    }
+
+  ],
+
+  "presets": [
+
+    {
+      "name": "Purelane Combos",
+
+      "blocks": [
+
+        {
+          "type": "combo"
+        },
+
+        {
+          "type": "combo"
+        },
+
+        {
+          "type": "combo"
+        }
+
+      ]
+
+    }
+
+  ]
+
+}
+
+{% endschema %}

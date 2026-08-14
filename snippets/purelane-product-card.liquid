@@ -1,0 +1,46 @@
+<div class="purelane-product-card">
+
+  {% if product.featured_image %}
+    <a href="{{ product.url }}" class="purelane-product-image-link">
+      <img
+        src="{{ product.featured_image | image_url: width: 500 }}"
+        alt="{{ product.title | escape }}"
+        width="500"
+        height="500"
+        loading="lazy"
+      >
+    </a>
+  {% endif %}
+
+  <div class="purelane-product-info">
+
+    <h3 class="purelane-product-title">
+      <a href="{{ product.url }}">
+        {{ product.title }}
+      </a>
+    </h3>
+
+    <p class="purelane-product-price">
+      {{ product.price | money }}
+    </p>
+
+    {% if product.available %}
+      <p class="purelane-stock">
+        In stock
+      </p>
+    {% else %}
+      <p class="purelane-sold-out">
+        Sold out
+      </p>
+    {% endif %}
+
+    <a
+      href="{{ product.url }}"
+      class="purelane-button"
+    >
+      View Product
+    </a>
+
+  </div>
+
+</div>

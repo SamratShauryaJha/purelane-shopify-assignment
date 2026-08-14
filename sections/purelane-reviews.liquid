@@ -1,0 +1,533 @@
+<section class="purelane-reviews" id="reviews">
+
+  <div class="purelane-reviews-header">
+
+    <div>
+      <span class="purelane-review-kicker">
+        {{ section.settings.kicker }}
+      </span>
+
+      <h2>
+        {{ section.settings.heading }}
+      </h2>
+    </div>
+
+    <div class="purelane-review-summary">
+
+      <div class="purelane-stars">
+        ★★★★★
+      </div>
+
+      <strong>
+        {{ section.settings.rating }}
+      </strong>
+
+      <span>
+        from {{ section.settings.review_count }} reviews
+      </span>
+
+      <span class="purelane-homes">
+        Loved by {{ section.settings.home_count }} homes
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <div class="purelane-review-rail">
+
+    {% for block in section.blocks %}
+
+      <article
+        class="purelane-review-card"
+        {{ block.shopify_attributes }}
+      >
+
+        <div class="purelane-card-stars">
+          ★★★★★
+        </div>
+
+        <h3>
+          {{ block.settings.title }}
+        </h3>
+
+        <p>
+          {{ block.settings.text }}
+        </p>
+
+        <div class="purelane-review-author">
+
+          <span class="purelane-check">
+            ✓
+          </span>
+
+          <strong>
+            {{ block.settings.author }}
+          </strong>
+
+          {% if block.settings.product != blank %}
+            <span>
+              · {{ block.settings.product }}
+            </span>
+          {% endif %}
+
+        </div>
+
+      </article>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+
+<style>
+
+.purelane-reviews {
+  background: #f3f7f5;
+
+  padding: 70px 0;
+
+  overflow: hidden;
+}
+
+
+/* HEADER */
+
+.purelane-reviews-header {
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding: 0 25px 35px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+
+.purelane-review-kicker {
+
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+  color: #4f7d10;
+}
+
+
+.purelane-reviews h2 {
+
+  margin: 0;
+
+  font-size: 42px;
+
+  line-height: 1.1;
+
+  font-weight: 500;
+
+  color: #183b37;
+}
+
+
+/* SUMMARY */
+
+.purelane-review-summary {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex-wrap: wrap;
+
+  justify-content: flex-end;
+
+  font-size: 14px;
+
+  color: #52605d;
+}
+
+
+.purelane-stars,
+.purelane-card-stars {
+
+  color: #b8701c;
+
+  letter-spacing: 2px;
+
+}
+
+
+.purelane-review-summary strong {
+
+  font-size: 18px;
+
+  color: #183b37;
+}
+
+
+.purelane-homes {
+
+  margin-left: 15px;
+
+  padding-left: 15px;
+
+  border-left: 1px solid #ccd7d3;
+
+}
+
+
+/* REVIEW RAIL */
+
+.purelane-review-rail {
+
+  display: flex;
+
+  gap: 18px;
+
+  overflow-x: auto;
+
+  padding:
+
+    5px
+
+    max(25px, calc((100vw - 1200px) / 2))
+
+    15px;
+
+  scroll-snap-type: x mandatory;
+
+  scrollbar-width: thin;
+}
+
+
+.purelane-review-rail::-webkit-scrollbar {
+
+  height: 6px;
+
+}
+
+
+.purelane-review-card {
+
+  flex: 0 0 320px;
+
+  min-height: 230px;
+
+  padding: 24px;
+
+  background: rgba(255,255,255,0.82);
+
+  border: 1px solid rgba(30,70,65,0.12);
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 10px 25px rgba(20,50,45,0.06);
+
+  scroll-snap-align: start;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+
+.purelane-card-stars {
+
+  margin-bottom: 15px;
+
+  font-size: 13px;
+}
+
+
+.purelane-review-card h3 {
+
+  margin: 0 0 12px;
+
+  font-size: 18px;
+
+  color: #183b37;
+}
+
+
+.purelane-review-card p {
+
+  margin: 0;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  color: #596562;
+
+  flex: 1;
+}
+
+
+.purelane-review-author {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 20px;
+
+  font-size: 12px;
+
+  color: #65716e;
+}
+
+
+.purelane-review-author strong {
+
+  color: #183b37;
+}
+
+
+.purelane-check {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 18px;
+
+  height: 18px;
+
+  border-radius: 50%;
+
+  background: #4f7d10;
+
+  color: white;
+
+  font-size: 11px;
+}
+
+
+/* MOBILE */
+
+@media screen and (max-width: 700px) {
+
+  .purelane-reviews {
+
+    padding: 50px 0;
+
+  }
+
+  .purelane-reviews-header {
+
+    display: block;
+
+  }
+
+  .purelane-reviews h2 {
+
+    font-size: 32px;
+
+  }
+
+  .purelane-review-summary {
+
+    justify-content: flex-start;
+
+    margin-top: 20px;
+
+  }
+
+  .purelane-homes {
+
+    margin-left: 0;
+
+    padding-left: 0;
+
+    border-left: 0;
+
+    width: 100%;
+
+  }
+
+  .purelane-review-card {
+
+    flex-basis: 285px;
+
+  }
+
+}
+
+</style>
+
+
+{% schema %}
+
+{
+  "name": "Purelane Reviews",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "That's what they said"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by Purelane homes"
+    },
+
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating",
+      "default": "4.8"
+    },
+
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review Count",
+      "default": "8,000+"
+    },
+
+    {
+      "type": "text",
+      "id": "home_count",
+      "label": "Home Count",
+      "default": "12 lakh+"
+    }
+
+  ],
+
+  "blocks": [
+
+    {
+      "type": "review",
+
+      "name": "Review",
+
+      "settings": [
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review Title",
+          "default": "Works like a charm"
+        },
+
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review",
+          "default": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better."
+        },
+
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer Name",
+          "default": "Anita"
+        },
+
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Product",
+          "default": "Laundry detergent"
+        }
+
+      ]
+
+    }
+
+  ],
+
+  "presets": [
+
+    {
+      "name": "Purelane Reviews",
+
+      "blocks": [
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Works like a charm",
+            "text": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "author": "Anita",
+            "product": "Laundry detergent"
+          }
+        },
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Best dishwash ever",
+            "text": "Our old dishwash left my hands feeling dry. That stopped completely after we switched.",
+            "author": "Priya",
+            "product": "Dishwash gel"
+          }
+        },
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Great product, great packaging",
+            "text": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "product": "Liquid handwash"
+          }
+        },
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Dog friendly",
+            "text": "We switched because chemical floor cleaners were bothering our home. No reactions since.",
+            "author": "Rohit S.",
+            "product": "Floor cleaner"
+          }
+        },
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Sparkling taps again",
+            "text": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off.",
+            "author": "Verified buyer",
+            "product": "Tap cleaner"
+          }
+        }
+
+      ]
+
+    }
+
+  ]
+
+}
+
+{% endschema %}
